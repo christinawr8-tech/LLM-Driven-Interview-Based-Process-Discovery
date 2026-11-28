@@ -2,7 +2,7 @@ This repository contains all supplementary materials associated with the paper â
 The repository provides the full artifact implementation and supporting research materials to ensure transparency, reproducibility, and extensibility of the presented work. Specifically, it includes (1) the source code of the developed prototype, including agent configurations and transformation logic, (2) evaluation data sets, ground-truth process models, generated process models, and computed evaluation results, and (3) the complete data basis for the systematic literature review, including screening results. The materials allow researchers and practitioners to reproduce the evaluation, analyse the artifact design, and build upon the proposed LLM-driven interview-based process discovery framework.
 
 ## Setup
-1. Install Langflow and choose one option
+### 1. Install Langflow and choose one option
 
 **Option A: Langflow Desktop (Windows, macOS).** Download and install it from <https://www.langflow.org/desktop>. No Python setup is needed.
 
@@ -23,7 +23,7 @@ docker run -p 7860:7860 langflowai/langflow:1.13.2
 
 Langflow opens at <http://localhost:7860>. With this option, generated files are stored inside the container.
 
-2. Start the layout server
+### 2. Start the layout server
 The layout server adds the positions of all elements to the BPMN XML so that the model can be displayed as a diagram.
 Download the folder `bpmn_layout_server` and open a terminal inside this folder. Start the server with Node.js or with Docker.
 
@@ -41,7 +41,7 @@ docker compose up bpmn_layout_server
 In both cases the terminal shows `Server running at http://localhost:3001`. Keep the terminal open while you use the prototype.
 To check that the server is reachable, open <http://localhost:3001> in a browser. The message `Cannot GET /` means that the server is running.
 
-3. Import and configure the flow
+### 3. Import and configure the flow
 
 1. Download `Interview_Process_Discovery.json` from this repository.
 2. In Langflow, create a new flow and choose **Import**, or drag the file onto the Langflow start page.
@@ -55,7 +55,7 @@ To check that the server is reachable, open <http://localhost:3001> in a browser
    If Langflow itself runs in Docker, use `http://host.docker.internal:3001/process-bpmn` instead.
 6. Save the flow.
 
-4. Usage
+## Usage
 
 1. Make sure the layout server is running, then click **Playground** in Langflow.
 2. Write a first message, for example `Hello`. The Interview Agent introduces itself and starts the interview.
@@ -68,7 +68,7 @@ To check that the server is reachable, open <http://localhost:3001> in a browser
 
 Start a **new session** in the Playground for every new interview, because the agent uses the messages of the current session as its memory.
 
-5. Output
+## Output
 
 - The BPMN XML is always shown in the chat and can be copied into a file with the extension `.bpmn`.
 - In addition, the generator saves `process_model_<timestamp>.bpmn` and the JSON representation to `~/langflow_bpmn_output`, i.e. a folder in the home directory of the user running Langflow (for example `C:\Users\<name>\langflow_bpmn_output`). The folder is created automatically.
